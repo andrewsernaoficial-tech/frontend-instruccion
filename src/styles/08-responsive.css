@@ -1,0 +1,10 @@
+/* Chimbo : Adaptación global a tabletas y celulares */
+@media (max-width: 790px) {
+  .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .filter-bar label { min-width: 0; flex: 1 1 125px; }
+  .schedule-row { grid-template-columns: auto minmax(0, 1fr); }
+  .schedule-row > :last-child { grid-column: 2; }
+}

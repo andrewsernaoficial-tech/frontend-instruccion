@@ -1,9 +1,16 @@
+/* Andrew : Estilo de access card */
 .access-card { width: 100%; }
+/* Chimbo : Estilo de access card h1, .access card h2 */
 .access-card h1, .access-card h2 { font-size: clamp(2rem, 3.7vw, 3.15rem); letter-spacing: -.057em; line-height: 1.04; }
+/* Andrew : Estilo de access card > p */
 .access-card > p { margin: .75rem 0 1.8rem; color: var(--muted); }
+/* Chimbo : Estilo de access card .form stack */
 .access-card .form-stack { gap: 1.05rem; }
+/* Andrew : Estilo de access card input:not([type=checkbox]) */
 .access-card input:not([type=checkbox]) { min-height: 48px; padding-inline-start: .9rem; }
+/* Chimbo : Estilo del botón principal para ingresar o registrarse */
 .access-card .primary { width: 100%; justify-content: center; margin-top: .3rem; min-height: 49px; }
+/* Andrew : Enlace para cambiar entre registro e inicio de sesión */
 .access-switch {
   margin-top: 1.65rem;
   padding-top: 1.1rem;
@@ -15,7 +22,11 @@
   flex-wrap: wrap;
   font-size: .91rem;
 }
+/* Chimbo : Diseño del campo de contraseña */
 .password-field { display: flex; position: relative; align-items: center; }
+/* Andrew : Diseño del campo de contraseña */
 .password-field input { padding-right: 5.35rem; }
+/* Chimbo : Posición del botón para mostrar u ocultar la contraseña */
 .password-field button { position: absolute; right: .85rem; }
+/* Andrew : Estilo de access card .form stack > button */
 .access-card .form-stack > button { justify-self: stretch; }

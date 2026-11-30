@@ -1,0 +1,6 @@
+/* Chimbo : Mensajes de confirmación, errores y avisos */
+.feedback, .notice { padding: .72rem .85rem; border-radius: .6rem; font-size: .88rem; overflow-wrap: anywhere; }
+.feedback { margin: .6rem 0 1rem; }
+.feedback.error { color: #852c25; background: #fff1ed; border: 1px solid #efcdc4; }
+.feedback.good { color: #1c664a; background: #e8f7ef; border: 1px solid #c6e6d6; }
+.notice { background: var(--yellow-soft); color: var(--accent); }

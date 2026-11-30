@@ -1,3 +1,4 @@
+<!-- Andrew : Encabezado de page head -->
 <header class="page-head">
   <div>
     @if (integrado()) { <h2>Disponibilidad semanal</h2> }
@@ -8,6 +9,7 @@
 @if (error()) { <div class="feedback error" role="alert">{{ error() }}</div> }
 @if (mensaje()) { <div class="feedback good" role="status">{{ mensaje() }}</div> }
 
+<!-- Chimbo : Sección de semana de disponibilidad -->
 <section class="card calendar" aria-label="Semana de disponibilidad">
   <div class="calendar-toolbar">
     <div>
@@ -16,21 +18,25 @@
     </div>
     <div class="button-row calendar-controls">
       @if (!instructor()) {
-        <label>Instructor<select name="instructor" [ngModel]="instructorId" (ngModelChange)="elegirInstructor($event)" [disabled]="pendiente() || !instructores().length">
+        <label>Instructor<!-- Andrew : Selector de instructor --><select name="instructor" [ngModel]="instructorId" (ngModelChange)="elegirInstructor($event)" [disabled]="pendiente() || !instructores().length">
           <option [ngValue]="null" disabled>{{ instructores().length ? 'Selecciona un instructor' : 'Sin instructores' }}</option>
           @for (i of instructores(); track i.id) { <option [ngValue]="i.id">{{ i.nombre }}</option> }
         </select></label>
       }
-      <label>Ir a fecha<input type="date" name="dia" [ngModel]="dia" (ngModelChange)="seleccionarFecha($event)" [disabled]="pendiente()"></label>
+      <label>Ir a fecha<!-- Chimbo : Campo para ingresar fecha del calendario --><input type="date" name="dia" [ngModel]="dia" (ngModelChange)="seleccionarFecha($event)" [disabled]="pendiente()"></label>
       <div class="button-row calendar-arrows">
+        <!-- Andrew : Botón para ir a la semana anterior -->
         <button class="button secondary" type="button" aria-label="Semana anterior" [disabled]="pendiente()" (click)="moverSemana(-7)">←</button>
+        <!-- Chimbo : Botón para volver a la fecha de hoy -->
         <button class="button secondary" type="button" [disabled]="pendiente() || dia === hoy" (click)="seleccionarFecha(hoy)">Hoy</button>
+        <!-- Andrew : Botón para ir a la semana siguiente -->
         <button class="button secondary" type="button" aria-label="Semana siguiente" [disabled]="pendiente()" (click)="moverSemana(7)">→</button>
       </div>
     </div>
   </div>
   <div class="week" [attr.aria-busy]="pendiente()">
     @for (fecha of semana(); track fecha.fecha) {
+      <!-- Chimbo : Botón para seleccionar un día del calendario -->
       <button type="button" class="day" [class.selected]="fecha.fecha === dia" [class.today]="fecha.fecha === hoy"
         [attr.aria-pressed]="fecha.fecha === dia" [attr.aria-current]="fecha.fecha === hoy ? 'date' : null"
         [attr.aria-label]="fechaVisible(fecha.fecha, true) + ': ' + fecha.cantidad + (fecha.cantidad === 1 ? ' franja' : ' franjas')"
@@ -46,6 +52,7 @@
 </section>
 
 <div class="availability" [class.can-edit]="instructor() && dia >= hoy">
+  <!-- Andrew : Sección de schedule -->
   <article class="card schedule">
     <div class="card-head">
       <h2>Disponibilidad del día</h2>
@@ -61,6 +68,7 @@
             <strong>{{ hora(franja.inicio) }} – {{ hora(franja.fin) }}</strong>
           </div>
           @if (instructor()) {
+            <!-- Chimbo : Botón para eliminar un horario -->
             <button class="text-button" type="button" [attr.aria-label]="'Eliminar horario de ' + hora(franja.inicio)"
               [disabled]="pendiente()" (click)="quitarHorario(franja.id)">Eliminar</button>
           }
@@ -71,14 +79,17 @@
     }
   </article>
   @if (instructor() && dia >= hoy) {
+    <!-- Andrew : Sección de add window -->
     <article class="card details add-window">
       <h2>Agregar horario</h2>
       <p class="muted">Esta franja se aplica a cualquier clase que quepa en el horario.</p>
+      <!-- Chimbo : Formulario para registrar disponibilidad -->
       <form #v="ngForm" class="form-stack" (ngSubmit)="crearHorario()">
         <div class="form-grid">
-          <label>Desde<input type="time" name="inicio" [(ngModel)]="horaInicio" required></label>
-          <label>Hasta<input type="time" name="fin" [(ngModel)]="horaFin" required></label>
+          <label>Desde<!-- Andrew : Campo para ingresar inicio del horario o bloqueo --><input type="time" name="inicio" [(ngModel)]="horaInicio" required></label>
+          <label>Hasta<!-- Chimbo : Campo para ingresar fin del horario o bloqueo --><input type="time" name="fin" [(ngModel)]="horaFin" required></label>
         </div>
+        <!-- Andrew : Botón para guardar horario -->
         <button class="button primary" [disabled]="v.invalid || pendiente()">Guardar horario</button>
       </form>
     </article>

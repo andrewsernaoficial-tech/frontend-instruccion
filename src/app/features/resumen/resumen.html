@@ -1,9 +1,12 @@
+<!-- Andrew : Sección de welcome -->
 <section class="welcome">
+  <!-- Chimbo : Imagen de fondo de la pantalla -->
   <img class="welcome-photo" width="1320" height="880" src="assets/clase-de-manejo.webp" alt="">
   <div class="welcome-copy">
     <p class="welcome-date">{{ fechaVisible(hoy(), true) }}</p>
     <h1>Hola, {{ nombre() }}.</h1>
     <p>{{ descripcion() }}</p>
+    <!-- Andrew : Enlace para abrir la agenda de clases -->
     <a class="button primary" routerLink="/agenda">Ver agenda <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -12,18 +15,22 @@
 <div class="overview-header">
   <h2>Próximos 7 días</h2>
   @if (puedeReservar()) {
+    <!-- Chimbo : Enlace para crear una reserva -->
     <a class="text-button" routerLink="/reservar">+ Nueva reserva</a>
   }
 </div>
 <div class="stats" [attr.aria-busy]="pendiente()">
+  <!-- Andrew : Sección de stat -->
   <article class="card stat">
     <span class="stat-icon" aria-hidden="true">▦</span>
     <div><span>Citas programadas</span><strong>{{ pendiente() ? '—' : citas().length }}</strong></div>
   </article>
+  <!-- Chimbo : Sección de stat -->
   <article class="card stat">
     <span class="stat-icon green" aria-hidden="true">✓</span>
     <div><span>Confirmadas</span><strong>{{ pendiente() ? '—' : contar('CONFIRMADA') }}</strong></div>
   </article>
+  <!-- Andrew : Sección de stat -->
   <article class="card stat">
     <span class="stat-icon gold" aria-hidden="true">◷</span>
     <div><span>Pendientes de pago</span><strong>{{ pendiente() ? '—' : contar('PENDIENTE_PAGO') }}</strong></div>
@@ -31,11 +38,13 @@
 </div>
 
 <div class="overview-grid">
+  <!-- Chimbo : Sección de schedule -->
   <article class="card schedule">
-    <div class="card-head"><h2>Próximas clases</h2><a routerLink="/agenda" class="text-button">Ver agenda <span aria-hidden="true">→</span></a></div>
+    <div class="card-head"><h2>Próximas clases</h2><!-- Andrew : Enlace para abrir la agenda de clases --><a routerLink="/agenda" class="text-button">Ver agenda <span aria-hidden="true">→</span></a></div>
     @if (pendiente()) { <p class="empty" role="status">Cargando la agenda…</p> }
     @else {
       @for (cita of proximas(); track cita.id) {
+        <!-- Chimbo : Enlace para abrir la agenda de clases -->
         <a class="schedule-row" routerLink="/agenda" [queryParams]="{ id: cita.id }">
           <span class="tile-time">{{ hora(cita.inicio) }}</span>
           <span><strong>{{ cita.nombreClase ?? clase(cita.tipoClaseId) }}</strong><small>{{ fechaVisible(cita.inicio) }} · {{ cita.nombreInstructor ?? instructor(cita.instructorId) }}</small></span>
@@ -49,24 +58,32 @@
       }
     }
   </article>
+  <!-- Andrew : Panel lateral de shortcuts -->
   <aside class="card shortcuts">
     <div class="card-head"><h2>Accesos rápidos</h2></div>
     @switch (session.actual()?.usuario?.rol) {
       @case ('ADMIN') {
+        <!-- Chimbo : Enlace para consultar las finanzas -->
         <a routerLink="/finanzas"><span>Finanzas<small>Consulta tus ingresos</small></span><span aria-hidden="true">→</span></a>
+        <!-- Andrew : Enlace para abrir la flota vehicular -->
         <a routerLink="/flota"><span>Flota vehicular<small>Gestiona vehículos y bloqueos</small></span><span aria-hidden="true">→</span></a>
       }
       @case ('RECEPCION') {
+        <!-- Chimbo : Enlace para revisar los pagos -->
         <a routerLink="/pagos"><span>Revisión de pagos<small>Consulta los comprobantes pendientes</small></span><span aria-hidden="true">→</span></a>
+        <!-- Andrew : Enlace para abrir la flota vehicular -->
         <a routerLink="/flota"><span>Flota vehicular<small>Consulta vehículos y bloqueos</small></span><span aria-hidden="true">→</span></a>
       }
       @case ('INSTRUCTOR') {
+        <!-- Chimbo : Enlace para abrir los horarios -->
         <a routerLink="/horarios"><span>Mis horarios<small>Define cuándo puedes enseñar</small></span><span aria-hidden="true">→</span></a>
       }
       @case ('CLIENTE') {
+        <!-- Andrew : Enlace para crear una reserva -->
         <a routerLink="/reservar"><span>Reservar una clase<small>Elige el horario que te convenga</small></span><span aria-hidden="true">→</span></a>
       }
     }
+    <!-- Chimbo : Enlace para abrir el perfil del usuario -->
     <a routerLink="/perfil"><span>Mi perfil<small>Actualiza tus datos</small></span><span aria-hidden="true">→</span></a>
   </aside>
 </div>

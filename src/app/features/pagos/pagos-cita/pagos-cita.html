@@ -6,13 +6,16 @@
     <div class="payment-amount"><small>Importe de la cita</small><strong>{{ soles(cita.monto || 0) }}</strong></div>
   </div>
   @if (esAlumno() && (cita.estado === 'PENDIENTE_PAGO' || cita.estado === 'VENCIDA') && opcionesPago().includes('MERCADO_PAGO')) {
+    <!-- Andrew : Sección de estado de mercado pago -->
     <section class="checkout-panel" aria-label="Estado de Mercado Pago">
       <div class="checkout-header"><div><strong>Mercado Pago</strong><small>Consulta o cancela tu orden antes de cambiar de medio.</small></div>
         <span class="checkout-status" [class.active]="ordenActiva()">{{ estadosOrden[estadoOrden()] || estadoOrden() }}</span>
       </div>
       <div class="button-row">
+        <!-- Chimbo : Botón para actualizar el estado de la orden de Mercado Pago -->
         <button type="button" class="button secondary" [disabled]="pendiente() || ocupado()" (click)="actualizarOrden()">Actualizar estado</button>
         @if (ordenActiva()) {
+          <!-- Andrew : Botón para solicitar la cancelación de la orden de Mercado Pago -->
           <button type="button" class="button danger" [disabled]="pendiente() || ocupado()" (click)="confirmarCancelacion.set(true)">Cancelar orden</button>
         }
       </div>
@@ -20,7 +23,9 @@
         <div class="cancel-confirm" role="group" aria-label="Confirmar cancelación">
           <p>¿Cancelar esta orden de Mercado Pago? La reserva se mantiene hasta su vencimiento. No se realizará un reembolso de pagos acreditados.</p>
           <div class="button-row">
+            <!-- Chimbo : Botón para confirmar la cancelación de la orden de Mercado Pago -->
             <button type="button" class="button danger" [disabled]="pendiente() || ocupado()" (click)="cancelarOrden()">Sí, cancelar orden</button>
+            <!-- Andrew : Botón para volver sin cancelar la orden -->
             <button type="button" class="button secondary" [disabled]="pendiente()" (click)="confirmarCancelacion.set(false)">Volver</button>
           </div>
         </div>
@@ -35,10 +40,13 @@
       <small>{{ pago.motivo || soles(pago.monto) }}</small>
       <div class="button-row">
         @if (pago.medio !== 'EFECTIVO' && pago.medio !== 'MERCADO_PAGO') {
+          <!-- Chimbo : Botón para descargar el comprobante enviado -->
           <button type="button" class="text-button" [disabled]="(pendiente() || ocupado())" (click)="descargarPago(pago, false)">Descargar archivo enviado</button>
         }
         @if (pago.estado === 'APROBADO') {
+          <!-- Andrew : Botón para descargar el recibo PDF -->
           <button type="button" class="text-button" [disabled]="(pendiente() || ocupado())" (click)="descargarPago(pago, true)">Descargar recibo PDF</button>
+          <!-- Chimbo : Botón para enviar el recibo por correo -->
           <button type="button" class="text-button" [disabled]="pendiente() || ocupado()" (click)="enviarCorreo(pago)">Enviar al correo</button>
         }
       </div></div><span class="badge" [attr.data-state]="pago.estado">{{ pagoEstado[pago.estado] }}</span></div>
@@ -47,15 +55,17 @@
     <p class="notice">El pago ya está en revisión. Podrás enviar otro comprobante si el anterior es rechazado y la reserva sigue vigente.</p>
   }
   @if (cita.estado === 'PENDIENTE_PAGO' && vigente(cita.vence) && !pagoPendiente()) {
+    <!-- Andrew : Formulario para seleccionar el medio de pago y registrar la operación -->
     <form #p="ngForm" (ngSubmit)="enviarPago()" class="form-stack top-gap">
-      <label>Medio de pago<select name="medio" [(ngModel)]="medio" (ngModelChange)="cambiarMedio($event)" required>
+      <label>Medio de pago<!-- Chimbo : Selector de método de pago --><select name="medio" [(ngModel)]="medio" (ngModelChange)="cambiarMedio($event)" required>
         @for (op of opcionesPago(); track op) { <option [ngValue]="op" [disabled]="(ordenActiva() && op !== 'MERCADO_PAGO') || (estadoOrden() === 'CERRADO' && op === 'MERCADO_PAGO')">{{ medios[op] }}</option> }
       </select></label>
       @if (datosMedio()) { <p class="notice">{{ datosMedio() }}</p> }
       @if (requiereArchivo()) {
-      <label>Número de operación<input name="operacion" [(ngModel)]="operacion" required maxlength="60" pattern="[A-Za-z0-9._\/\-]+"></label>
-      <label>Comprobante <small>JPG, PNG o PDF · hasta 5 MB</small><input type="file" accept="image/jpeg,image/png,application/pdf" (change)="elegirArchivo($event)"></label>
+      <label>Número de operación<!-- Andrew : Campo para ingresar número de operación --><input name="operacion" [(ngModel)]="operacion" required maxlength="60" pattern="[A-Za-z0-9._\/\-]+"></label>
+      <label>Comprobante <small>JPG, PNG o PDF · hasta 5 MB</small><!-- Chimbo : Campo para adjuntar el comprobante de pago --><input type="file" accept="image/jpeg,image/png,application/pdf" (change)="elegirArchivo($event)"></label>
       }
+      <!-- Andrew : Botón para iniciar Mercado Pago, elegir efectivo o enviar comprobante según el medio -->
       <button class="button primary" [disabled]="p.invalid || (requiereArchivo() && !archivo()) || (pendiente() || ocupado()) || (ordenActiva() && medio !== 'MERCADO_PAGO') || (estadoOrden() === 'CERRADO' && medio === 'MERCADO_PAGO')">
         @if (medio === 'MERCADO_PAGO') {
           {{ mercadoPagoPrueba() ? 'Preparar pago de prueba' : 'Ir a Mercado Pago' }}
@@ -68,8 +78,10 @@
   @if (mercadoPagoPrueba() && (cita.estado === 'PENDIENTE_PAGO' || cita.estado === 'VENCIDA') && !pagoPendiente()) {
     <div class="button-row top-gap">
       @if (enlacePrueba(); as enlace) {
+        <!-- Chimbo : Enlace para abrir el checkout de prueba de Mercado Pago -->
         <a class="button secondary" [href]="enlace" target="_blank" rel="noopener noreferrer">Abrir checkout de prueba</a>
       }
+      <!-- Andrew : Botón para verificar el pago de prueba -->
       <button type="button" class="button secondary" [disabled]="pendiente() || ocupado()" (click)="verificarPago()">Verificar pago de prueba</button>
     </div>
   }

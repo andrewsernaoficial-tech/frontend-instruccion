@@ -1,0 +1,30 @@
+/* Andrew : Campos de formularios, filtros y selectores */
+.form-stack { margin-top: .85rem; }
+.details .muted { font-size: .9rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.schedule-row, .list-row { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 67px; padding: .65rem 1rem; background: transparent; color: var(--ink); border: 0; text-align: left; font-size: .9rem; }
+.list-row { display: flex; justify-content: space-between; }
+.schedule-row + .schedule-row, .list-row + .list-row, .mini-row + .mini-row { border-top: 1px solid var(--line); }
+.schedule-row:hover { background: var(--canvas); }
+.schedule-row.selected { background: var(--yellow-soft); box-shadow: inset 3px 0 var(--yellow-border); }
+.schedule-row:last-child { border-radius: 0 0 .9rem .9rem; }
+.schedule-row small, .list-row small, .mini-row small { display: block; color: var(--muted); margin-top: .2rem; }
+.schedule-row > :nth-child(2), .mini-row > :first-child, .list-row > :first-child { overflow-wrap: anywhere; }
+.tile-time { border-radius: .48rem; padding: .58rem .52rem; min-width: 47px; background: var(--yellow-soft); color: var(--accent); text-align: center; font-weight: 700; font-size: .79rem; }
+.badge, .count { display: inline-block; width: fit-content; max-width: 100%; padding: .28rem .55rem; border-radius: 999px; background: var(--canvas); color: var(--muted); font-size: .73rem; font-weight: 690; text-align: center; overflow-wrap: anywhere; }
+.badge[data-state="PENDIENTE_PAGO"], .badge[data-state="EN_REVISION"] { background: var(--yellow-soft); color: var(--accent); }
+.badge[data-state="CONFIRMADA"], .badge[data-state="APROBADO"], .badge[data-state="COMPLETADA"] { background: #e0f3ea; color: #24634a; }
+.badge[data-state="EN_CURSO"] { background: #e6e3dc; color: var(--ink); }
+.badge[data-state="CANCELADA"], .badge[data-state="RECHAZADO"], .badge[data-state="VENCIDA"] { background: #fbeae6; color: #923e34; }
+.empty { color: var(--muted); padding: 1.8rem 1rem; }
+.form-stack { display: grid; gap: .8rem; }
+.form-stack > button { justify-self: start; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+label { display: grid; gap: .35rem; font-size: .87rem; font-weight: 660; min-width: 0; }
+label small { color: var(--muted); font-weight: 500; }
+input:not([type=checkbox]), select { min-width: 0; width: 100%; min-height: 43px; padding: .55rem .64rem; border: 1px solid var(--field-border); border-radius: .54rem; background: #fff; color: var(--ink); }
+input[type=file] { font-size: .83rem; }
+.check { display: flex; align-items: center; gap: .48rem; min-height: 37px; }
+.check input { accent-color: var(--accent); width: 17px; height: 17px; margin-inline: .05rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; padding: .85rem 1rem; margin-bottom: 1rem; }
+.filter-bar label { min-width: 155px; }

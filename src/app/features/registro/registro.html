@@ -2,28 +2,33 @@
   <h1>Crea tu cuenta</h1>
   <p>Regístrate como alumno para reservar tus clases.</p>
   @if (error()) { <div class="feedback error" role="alert">{{ error() }}</div> }
+  <!-- Andrew : Formulario para registrar al alumno -->
   <form #form="ngForm" (ngSubmit)="enviar()" class="form-stack">
-    <label>Nombre completo <small>Escríbelo tal como figura en tu DNI.</small><input name="nombre" [(ngModel)]="nombre" required maxlength="120" autocomplete="name"></label>
+    <label>Nombre completo <small>Escríbelo tal como figura en tu DNI.</small><!-- Chimbo : Campo para ingresar nombre completo o nombre de la clase --><input name="nombre" [(ngModel)]="nombre" required maxlength="120" autocomplete="name"></label>
     <div class="form-grid">
-      <label>Correo electrónico<input name="email" type="email" [(ngModel)]="email" required email maxlength="254" autocomplete="email"></label>
-      <label>Teléfono<input name="telefono" type="tel" [(ngModel)]="telefono" required pattern="\+?[0-9]{9,15}" autocomplete="tel"></label>
-      <label>DNI<input name="dni" [(ngModel)]="dni" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric"></label>
-      <label>Fecha de nacimiento<input name="nacimiento" type="date" [(ngModel)]="nacimiento" required [max]="fechaMaxima" autocomplete="bday"></label>
+      <label>Correo electrónico<!-- Andrew : Campo para ingresar correo electrónico --><input name="email" type="email" [(ngModel)]="email" required email maxlength="254" autocomplete="email"></label>
+      <label>Teléfono<!-- Chimbo : Campo para ingresar teléfono --><input name="telefono" type="tel" [(ngModel)]="telefono" required pattern="\+?[0-9]{9,15}" autocomplete="tel"></label>
+      <label>DNI<!-- Andrew : Campo para ingresar DNI --><input name="dni" [(ngModel)]="dni" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric"></label>
+      <label>Fecha de nacimiento<!-- Chimbo : Campo para ingresar fecha de nacimiento --><input name="nacimiento" type="date" [(ngModel)]="nacimiento" required [max]="fechaMaxima" autocomplete="bday"></label>
     </div>
-    <label>Dirección<input name="direccion" [(ngModel)]="direccion" required maxlength="240" autocomplete="street-address"></label>
+    <label>Dirección<!-- Andrew : Campo para ingresar dirección --><input name="direccion" [(ngModel)]="direccion" required maxlength="240" autocomplete="street-address"></label>
     <label>Contraseña
       <small>Al menos 10 caracteres, una letra y un número</small>
       <div class="password-field">
+        <!-- Chimbo : Campo para ingresar contraseña -->
         <input name="password" [type]="visible() ? 'text' : 'password'" [(ngModel)]="password"
           minlength="10" maxlength="72" required autocomplete="new-password">
+        <!-- Andrew : Botón para mostrar u ocultar la contraseña -->
         <button type="button" class="text-button" (click)="visible.set(!visible())">{{ visible() ? 'Ocultar' : 'Mostrar' }}</button>
       </div>
     </label>
+    <!-- Chimbo : Botón para crear una cuenta de alumno -->
     <button class="button primary" [disabled]="form.invalid || pendiente() || !nombre.trim() || !direccion.trim() || nacimiento > fechaMaxima">
       {{ pendiente() ? 'Un momento…' : 'Crear cuenta' }}
     </button>
   </form>
   <div class="access-switch">¿Ya tienes cuenta?
+    <!-- Andrew : Botón para abrir el inicio de sesión -->
     <button class="text-button" type="button" routerLink="/acceso" [disabled]="pendiente()">Inicia sesión</button>
   </div>
 </div>

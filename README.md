@@ -66,3 +66,15 @@ Se verificó la integración con el backend real en su perfil local H2. El mismo
 - `src/app/core/guards/` e `interceptors/`: autenticación y acceso.
 - `src/app/shared/utils/`: formatos y descarga de archivos.
 - `core/api.ts` y `core/contrato-api.ts`: puntos de importación compatibles con los componentes existentes.
+
+
+## Guía de interfaz y estilos
+
+Cada plantilla HTML conserva sus componentes y contiene comentarios descriptivos alternados `Andrew : ...` y `Chimbo : ...` para identificar botones, enlaces, formularios, campos y elementos visuales. Los comentarios son etiquetas de organización del código, no un registro histórico de autoría de cada elemento.
+
+- `src/styles.css`: punto de entrada de estilos globales.
+- `src/styles/01-tema.css`: paleta y tema; `02-base.css`: base y tipografía; `03-botones.css`: botones; `04-componentes.css`: tarjetas y listados; `05-formularios.css`: formularios; `06-mensajes.css`: avisos; `07-detalles.css`: detalles; `08-responsive.css`: diseño adaptable.
+- `src/app/features/`: componentes organizados por módulo; conserva HTML, CSS, TypeScript y pruebas independientes.
+- Los estilos específicos de cada componente permanecen junto a sus plantillas. El orden original de las reglas globales se conserva para mantener la cascada CSS.
+
+Para localizar un botón, busca su descripción en el HTML del módulo. Su evento `(click)` o el `(ngSubmit)` del formulario conecta con el método del archivo TypeScript correspondiente.

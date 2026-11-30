@@ -1,9 +1,11 @@
+<!-- Andrew : Encabezado de page head -->
 <header class="page-head">
   <div>
     @if (integrada()) { <h2>Flota vehicular</h2> } @else { <h1>Flota vehicular</h1> }
     <p>Consulta los vehículos de la escuela y sus bloqueos.</p>
   </div>
   @if (admin()) {
+    <!-- Chimbo : Botón para abrir el formulario de nuevo vehículo -->
     <button type="button" class="button primary" [disabled]="pendiente()" (click)="editarVehiculo()">+ Nuevo vehículo</button>
   }
 </header>
@@ -17,8 +19,8 @@
     <span><strong>{{ vehiculos().length - totalActivos() }}</strong> inactivos</span>
   </div>
   <div class="inventory-filters">
-    <label>Buscar vehículo<input type="search" name="buscar" placeholder="Placa o descripción" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)"></label>
-    <label>Estado<select name="estado" [ngModel]="estadoFiltro()" (ngModelChange)="estadoFiltro.set($event)">
+    <label>Buscar vehículo<!-- Andrew : Campo para ingresar búsqueda de vehículos --><input type="search" name="buscar" placeholder="Placa o descripción" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)"></label>
+    <label>Estado<!-- Chimbo : Selector de filtro por estado --><select name="estado" [ngModel]="estadoFiltro()" (ngModelChange)="estadoFiltro.set($event)">
       <option value="todos">Todos</option>
       <option value="activos">Habilitados</option>
       <option value="inactivos">Inactivos</option>
@@ -27,8 +29,10 @@
 </div>
 
 <div class="fleet-layout" [class.has-detail]="formularioAbierto() || vehiculoBloqueo()">
+  <!-- Andrew : Sección de vehículos registrados -->
   <section class="vehicles" aria-label="Vehículos registrados">
     @for (vehiculo of vehiculosVisibles(); track vehiculo.id) {
+      <!-- Chimbo : Sección de vehicle -->
       <article class="card vehicle">
         <div class="vehicle-detail">
           <div class="vehicle-status">
@@ -39,9 +43,11 @@
           <p>{{ transmisiones[vehiculo.transmision] }}</p>
         </div>
         <div class="vehicle-actions button-row">
+          <!-- Andrew : Botón para consultar los bloqueos del vehículo -->
           <button type="button" class="button secondary" [attr.aria-label]="'Bloqueos de ' + vehiculo.placa"
             [attr.aria-expanded]="vehiculoBloqueo()?.id === vehiculo.id" [disabled]="pendiente()" (click)="verBloqueos(vehiculo)">Bloqueos</button>
           @if (admin()) {
+            <!-- Chimbo : Botón para editar el vehículo -->
             <button type="button" class="text-button" [attr.aria-label]="'Editar ' + vehiculo.placa"
               [disabled]="pendiente()" (click)="editarVehiculo(vehiculo)">Editar</button>
           }
@@ -55,28 +61,35 @@
   </section>
 
   @if (admin() && formularioAbierto()) {
+    <!-- Andrew : Sección de fleet detail -->
     <article class="card details fleet-detail">
       <div class="card-head">
         <h2>{{ vehiculoId ? 'Editar vehículo' : 'Nuevo vehículo' }}</h2>
+        <!-- Chimbo : Botón para cerrar el formulario de vehículo -->
         <button type="button" class="text-button" [disabled]="pendiente()" (click)="formularioAbierto.set(false)">Cerrar</button>
       </div>
+      <!-- Andrew : Formulario para gestionar vehículos y bloqueos -->
       <form #d="ngForm" class="form-stack" (ngSubmit)="guardarVehiculo()">
-        <label>Placa<input name="placa" [(ngModel)]="formVehiculo.placa" required pattern="[A-Za-z0-9\-]{5,12}" maxlength="12" autocapitalize="characters"></label>
-        <label>Descripción<input name="descripcion" [(ngModel)]="formVehiculo.descripcion" placeholder="Ej. Toyota Yaris blanco" required maxlength="140"></label>
-        <label>Transmisión<select name="transmision" [(ngModel)]="formVehiculo.transmision">
+        <label>Placa<!-- Chimbo : Campo para ingresar placa del vehículo --><input name="placa" [(ngModel)]="formVehiculo.placa" required pattern="[A-Za-z0-9\-]{5,12}" maxlength="12" autocapitalize="characters"></label>
+        <label>Descripción<!-- Andrew : Campo para ingresar descripción del vehículo --><input name="descripcion" [(ngModel)]="formVehiculo.descripcion" placeholder="Ej. Toyota Yaris blanco" required maxlength="140"></label>
+        <label>Transmisión<!-- Chimbo : Selector de tipo de transmisión --><select name="transmision" [(ngModel)]="formVehiculo.transmision">
           <option value="MECANICA">Mecánica</option><option value="AUTOMATICA">Automática</option>
         </select></label>
-        <label class="check"><input name="activo" type="checkbox" [(ngModel)]="formVehiculo.activo"> Habilitado para reservas</label>
+        <label class="check"><!-- Andrew : Casilla para habilitación del vehículo --><input name="activo" type="checkbox" [(ngModel)]="formVehiculo.activo"> Habilitado para reservas</label>
+        <!-- Chimbo : Botón para guardar vehículo -->
         <button class="button primary" [disabled]="d.invalid || !formVehiculo.descripcion.trim() || pendiente()">Guardar vehículo</button>
       </form>
       @if (vehiculoEnEdicion(); as vehiculo) {
+        <!-- Andrew : Botón para retirar el vehículo de la flota -->
         <button type="button" class="button danger retire" [disabled]="pendiente()" (click)="retirarVehiculo(vehiculo)">Retirar de la flota</button>
       }
     </article>
   }
   @if (vehiculoBloqueo(); as vehiculo) {
+    <!-- Chimbo : Sección de fleet detail -->
     <article class="card details fleet-detail">
       <div class="card-head"><h2>Bloqueos de {{ vehiculo.placa }}</h2>
+        <!-- Andrew : Botón para cerrar los bloqueos del vehículo -->
         <button type="button" class="text-button" (click)="vehiculoBloqueo.set(null)" [disabled]="pendiente()">Cerrar</button>
       </div>
       @for (bloqueo of bloqueos(); track bloqueo.id) {
@@ -85,17 +98,20 @@
             <small>{{ fechaVisible(bloqueo.inicio) }} {{ hora(bloqueo.inicio) }} – {{ fechaVisible(bloqueo.fin) }} {{ hora(bloqueo.fin) }}</small>
           </div>
           @if (admin()) {
+            <!-- Chimbo : Botón para eliminar el bloqueo del vehículo -->
             <button type="button" class="text-button" [disabled]="pendiente()" (click)="quitarBloqueo(vehiculo.id, bloqueo.id)">Eliminar</button>
           }
         </div>
       } @empty { <p class="muted">Sin bloqueos registrados.</p> }
 
       @if (admin()) {
+        <!-- Andrew : Formulario para gestionar vehículos y bloqueos -->
         <form #b="ngForm" class="form-stack top-gap" (ngSubmit)="crearBloqueo(vehiculo.id)">
           <h3>Registrar un bloqueo</h3>
-          <label>Inicio<input type="datetime-local" name="inicio" [(ngModel)]="bloqueoInicio" required></label>
-          <label>Fin<input type="datetime-local" name="fin" [(ngModel)]="bloqueoFin" [min]="bloqueoInicio" required></label>
-          <label>Motivo<input name="motivo" [(ngModel)]="bloqueoMotivo" maxlength="200" required></label>
+          <label>Inicio<!-- Chimbo : Campo para ingresar inicio del horario o bloqueo --><input type="datetime-local" name="inicio" [(ngModel)]="bloqueoInicio" required></label>
+          <label>Fin<!-- Andrew : Campo para ingresar fin del horario o bloqueo --><input type="datetime-local" name="fin" [(ngModel)]="bloqueoFin" [min]="bloqueoInicio" required></label>
+          <label>Motivo<!-- Chimbo : Campo para ingresar motivo de la operación --><input name="motivo" [(ngModel)]="bloqueoMotivo" maxlength="200" required></label>
+          <!-- Andrew : Botón para bloquear vehículo -->
           <button class="button primary" [disabled]="b.invalid || !bloqueoMotivo.trim() || pendiente()">Bloquear vehículo</button>
         </form>
       }

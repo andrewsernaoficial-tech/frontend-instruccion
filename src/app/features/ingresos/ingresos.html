@@ -1,16 +1,21 @@
+<!-- Andrew : Encabezado de page head -->
 <header class="page-head">
   <div><h1>Finanzas</h1><p>Consulta lo recaudado y revisa los pagos de la escuela.</p></div>
 </header>
+<!-- Chimbo : Sección de periodo de ingresos -->
 <section class="card finance-filter" aria-label="Periodo de ingresos">
   <div class="button-row presets">
     @for (opcion of periodos; track opcion.id) {
+      <!-- Andrew : Botón para seleccionar un periodo de ingresos -->
       <button class="period" type="button" [class.selected]="periodo() === opcion.id"
         [attr.aria-pressed]="periodo() === opcion.id" [disabled]="pendiente()" (click)="seleccionarPeriodo(opcion.id)">{{ opcion.nombre }}</button>
     }
   </div>
+  <!-- Chimbo : Formulario para filtrar los ingresos por fechas -->
   <form #f="ngForm" class="button-row finance-dates" (ngSubmit)="consultar()">
-    <label>Desde<input type="date" name="desde" [(ngModel)]="desde" (ngModelChange)="periodo.set(null)" required></label>
-    <label>Hasta<input type="date" name="hasta" [(ngModel)]="hasta" (ngModelChange)="periodo.set(null)" [min]="desde" required></label>
+    <label>Desde<!-- Andrew : Campo para ingresar fecha inicial --><input type="date" name="desde" [(ngModel)]="desde" (ngModelChange)="periodo.set(null)" required></label>
+    <label>Hasta<!-- Chimbo : Campo para ingresar fecha final --><input type="date" name="hasta" [(ngModel)]="hasta" (ngModelChange)="periodo.set(null)" [min]="desde" required></label>
+    <!-- Andrew : Botón para aplicar fechas -->
     <button class="button secondary" [disabled]="f.invalid || pendiente()">Aplicar fechas</button>
   </form>
 </section>
@@ -24,16 +29,20 @@
       @if (periodoConsultado(); as fechas) { <span>{{ fechaVisible(fechas.desde) }} – {{ fechaVisible(fechas.hasta) }}</span> }
     </div>
 
+    <!-- Chimbo : Sección de resumen del periodo -->
     <section class="finance-stats" aria-label="Resumen del periodo">
+      <!-- Andrew : Sección de metric highlighted -->
       <article class="card metric highlighted">
         <span>Ingresos brutos</span>
         <strong>{{ soles(datos.total) }}</strong>
         <small>Antes de comisiones, gastos y reembolsos</small>
       </article>
+      <!-- Chimbo : Sección de metric -->
       <article class="card metric">
         <span>Pagos aprobados</span>
         <strong>{{ datos.pagos }}</strong>
       </article>
+      <!-- Andrew : Sección de metric -->
       <article class="card metric">
         <span>Promedio por pago</span>
         <strong>{{ datos.pagos ? soles(promedio()) : '—' }}</strong>
@@ -41,6 +50,7 @@
     </section>
 
     <div class="finance-grid">
+      <!-- Chimbo : Sección de trend -->
       <section class="card details trend">
         <div class="section-head">
           <h2>{{ datos.dias.length <= 31 ? 'Ingresos por día' : 'Ingresos por mes' }}</h2>
@@ -53,6 +63,7 @@
             <div class="plot-content" [style.min-width.px]="serie().length * 15">
               <div class="plot" role="group" aria-label="Ingresos por fecha. Selecciona una barra para ver el monto.">
                 @for (punto of serie(); track punto.etiqueta) {
+                  <!-- Andrew : Botón para consultar los ingresos del punto del gráfico -->
                   <button type="button" class="plot-column" [class.selected]="detalle()?.etiqueta === punto.etiqueta"
                     [attr.aria-pressed]="detalle()?.etiqueta === punto.etiqueta" [attr.aria-label]="punto.etiqueta + ' · ' + soles(punto.monto)"
                     [title]="punto.etiqueta + ' · ' + soles(punto.monto)" (click)="puntoActivo.set(punto.etiqueta)">
@@ -69,6 +80,7 @@
         } @else { <p class="chart-empty muted">No hay pagos aprobados en el periodo seleccionado.</p> }
       </section>
 
+      <!-- Chimbo : Sección de methods -->
       <section class="card details methods">
         <h2>Medios de pago</h2>
         @for (medio of desglose(); track medio.medio) {
@@ -83,11 +95,13 @@
     </div>
 
     @if (datos.incidencias.length) {
+      <!-- Andrew : Sección del módulo -->
       <section class="card details top-gap">
         <h2>Operaciones recientes por conciliar</h2>
         @for (incidencia of datos.incidencias; track incidencia.orden) {
           <div class="mini-row">
             <div>
+              <!-- Chimbo : Enlace para abrir la agenda de clases -->
               <a class="text-button" routerLink="/agenda" [queryParams]="{ id: incidencia.citaId }">Cita #{{ incidencia.citaId }}</a>
               <small>{{ incidencia.orden }} · {{ fechaVisible(incidencia.fecha) }}</small>
             </div>

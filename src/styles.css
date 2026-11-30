@@ -1,113 +1,23 @@
-:root {
-  color-scheme: light;
-  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
-  font-synthesis: none;
-  --ink: #171717;
-  --muted: #5e5b53;
-  --line: #e2dfd6;
-  --field-border: #918b7e;
-  --canvas: #f6f5f1;
-  --paper: #fff;
-  --nav: #191916;
-  --nav-hover: #302e27;
-  --on-dark: #e2dfd6;
-  --yellow: #f7d629;
-  --yellow-hover: #ecc400;
-  --yellow-soft: #fff4bf;
-  --yellow-border: #a88a00;
-  --accent: #695400;
-  color: var(--ink);
-  background: var(--canvas);
-}
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 290px; }
-button, input, select { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; }
-button:disabled { opacity: .55; cursor: not-allowed; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.04; letter-spacing: -.055em; }
-h2 { font-size: 1.22rem; letter-spacing: -.025em; line-height: 1.25; }
-h3 { font-size: 1rem; letter-spacing: -.01em; }
-p { line-height: 1.55; }
-small { font-size: .8rem; }
-.muted, .page-head p { color: var(--muted); }
-.top-gap { margin-top: 1.2rem; }
+/* Andrew : Paleta de colores, tipografía y fondo general */
+@import './styles/01-tema.css';
 
-.button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: .72rem; padding: .6rem .95rem; font-weight: 670; font-size: .88rem; border: 1px solid transparent; white-space: nowrap; }
-.button.primary { color: var(--ink); background: var(--yellow); border-color: #d1aa0d; }
-.button.primary:hover:not(:disabled) { background: var(--yellow-hover); }
-.button.secondary { background: #fff; border-color: var(--field-border); color: var(--ink); }
-.button.secondary:hover:not(:disabled) { background: var(--canvas); }
-.button.danger { background: #fff2ef; color: #9b2e26; border-color: #f0cbc4; }
-.text-button { border: 0; background: transparent; color: var(--accent); padding: .25rem 0; font-weight: 650; text-align: left; }
-.text-button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
-.button-row { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+/* Chimbo : Normalización, tipografía y elementos base */
+@import './styles/02-base.css';
 
-.brand { display: block; width: min(100%, 250px); aspect-ratio: 449 / 365; overflow: hidden; border-radius: .75rem; background: var(--paper); }
-.brand img { display: block; width: 100%; height: auto; }
+/* Andrew : Botones primarios, secundarios, de peligro y enlaces */
+@import './styles/03-botones.css';
 
-.avatar { display: inline-grid; width: 38px; height: 38px; border-radius: 50%; place-items: center; background: var(--yellow-soft); color: var(--ink); font-weight: 740; flex: 0 0 auto; }
-.page-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; }
-.page-head p { margin-top: .55rem; max-width: 66ch; }
+/* Chimbo : Logo, tarjetas, listados y etiquetas de estado */
+@import './styles/04-componentes.css';
 
-.card { min-width: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 3px 10px #2c271409; }
-.stat-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; font-size: 1.18rem; font-weight: 750; }
-.stat-icon.yellow { background: var(--yellow); color: var(--ink); }
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 59px; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
-.details .card-head { padding: 0 0 .75rem; min-height: auto; margin-bottom: .8rem; }
-.details { padding: 1.2rem; }
-.details > h2 { margin-bottom: .76rem; }
-.details > h3 { margin: .9rem 0 .45rem; }
-.details .form-stack { margin-top: .85rem; }
-.details .muted { font-size: .9rem; }
-.split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
-.schedule-row, .list-row { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 67px; padding: .65rem 1rem; background: transparent; color: var(--ink); border: 0; text-align: left; font-size: .9rem; }
-.list-row { display: flex; justify-content: space-between; }
-.schedule-row + .schedule-row, .list-row + .list-row, .mini-row + .mini-row { border-top: 1px solid var(--line); }
-.schedule-row:hover { background: var(--canvas); }
-.schedule-row.selected { background: var(--yellow-soft); box-shadow: inset 3px 0 var(--yellow-border); }
-.schedule-row:last-child { border-radius: 0 0 .9rem .9rem; }
-.schedule-row small, .list-row small, .mini-row small { display: block; color: var(--muted); margin-top: .2rem; }
-.schedule-row > :nth-child(2), .mini-row > :first-child, .list-row > :first-child { overflow-wrap: anywhere; }
-.tile-time { border-radius: .48rem; padding: .58rem .52rem; min-width: 47px; background: var(--yellow-soft); color: var(--accent); text-align: center; font-weight: 700; font-size: .79rem; }
-.badge, .count { display: inline-block; width: fit-content; max-width: 100%; padding: .28rem .55rem; border-radius: 999px; background: var(--canvas); color: var(--muted); font-size: .73rem; font-weight: 690; text-align: center; overflow-wrap: anywhere; }
-.badge[data-state="PENDIENTE_PAGO"], .badge[data-state="EN_REVISION"] { background: var(--yellow-soft); color: var(--accent); }
-.badge[data-state="CONFIRMADA"], .badge[data-state="APROBADO"], .badge[data-state="COMPLETADA"] { background: #e0f3ea; color: #24634a; }
-.badge[data-state="EN_CURSO"] { background: #e6e3dc; color: var(--ink); }
-.badge[data-state="CANCELADA"], .badge[data-state="RECHAZADO"], .badge[data-state="VENCIDA"] { background: #fbeae6; color: #923e34; }
-.empty { color: var(--muted); padding: 1.8rem 1rem; }
-.form-stack { display: grid; gap: .8rem; }
-.form-stack > button { justify-self: start; }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-label { display: grid; gap: .35rem; font-size: .87rem; font-weight: 660; min-width: 0; }
-label small { color: var(--muted); font-weight: 500; }
-input:not([type=checkbox]), select { min-width: 0; width: 100%; min-height: 43px; padding: .55rem .64rem; border: 1px solid var(--field-border); border-radius: .54rem; background: #fff; color: var(--ink); }
-input[type=file] { font-size: .83rem; }
-.check { display: flex; align-items: center; gap: .48rem; min-height: 37px; }
-.check input { accent-color: var(--accent); width: 17px; height: 17px; margin-inline: .05rem; }
-.filter-bar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; padding: .85rem 1rem; margin-bottom: 1rem; }
-.filter-bar label { min-width: 155px; }
-.feedback, .notice { padding: .72rem .85rem; border-radius: .6rem; font-size: .88rem; overflow-wrap: anywhere; }
-.feedback { margin: .6rem 0 1rem; }
-.feedback.error { color: #852c25; background: #fff1ed; border: 1px solid #efcdc4; }
-.feedback.good { color: #1c664a; background: #e8f7ef; border: 1px solid #c6e6d6; }
-.notice { background: var(--yellow-soft); color: var(--accent); }
-.facts { display: grid; gap: .72rem; margin: 1rem 0; }
-.facts > div { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
-dt { color: var(--muted); font-size: .84rem; }
-dd { margin: 0; font-size: .87rem; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
-.mini-row { display: flex; align-items: center; justify-content: space-between; gap: .55rem; padding: .64rem 0; font-size: .85rem; }
-.narrow { max-width: 680px; }
+/* Andrew : Campos de formularios, filtros y selectores */
+@import './styles/05-formularios.css';
 
-@media (max-width: 790px) {
-  .split { grid-template-columns: 1fr; }
-}
-@media (max-width: 500px) {
-  .form-grid { grid-template-columns: 1fr; }
-  .filter-bar label { min-width: 0; flex: 1 1 125px; }
-  .schedule-row { grid-template-columns: auto minmax(0, 1fr); }
-  .schedule-row > :last-child { grid-column: 2; }
-}
+/* Chimbo : Mensajes de confirmación, errores y avisos */
+@import './styles/06-mensajes.css';
+
+/* Andrew : Información detallada y filas compactas */
+@import './styles/07-detalles.css';
+
+/* Chimbo : Adaptación global a tabletas y celulares */
+@import './styles/08-responsive.css';

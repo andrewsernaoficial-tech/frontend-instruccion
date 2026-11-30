@@ -1,0 +1,11 @@
+/* Andrew : Botones primarios, secundarios, de peligro y enlaces */
+.button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: .72rem; padding: .6rem .95rem; font-weight: 670; font-size: .88rem; border: 1px solid transparent; white-space: nowrap; }
+.button.primary { color: var(--ink); background: var(--yellow); border-color: #d1aa0d; }
+.button.primary:hover:not(:disabled) { background: var(--yellow-hover); }
+.button.secondary { background: #fff; border-color: var(--field-border); color: var(--ink); }
+.button.secondary:hover:not(:disabled) { background: var(--canvas); }
+.button.danger { background: #fff2ef; color: #9b2e26; border-color: #f0cbc4; }
+.text-button { border: 0; background: transparent; color: var(--accent); padding: .25rem 0; font-weight: 650; text-align: left; }
+.text-button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.button-row { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+

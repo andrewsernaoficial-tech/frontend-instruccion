@@ -1,0 +1,8 @@
+/* Andrew : Información detallada y filas compactas */
+.facts { display: grid; gap: .72rem; margin: 1rem 0; }
+.facts > div { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+dt { color: var(--muted); font-size: .84rem; }
+dd { margin: 0; font-size: .87rem; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+.mini-row { display: flex; align-items: center; justify-content: space-between; gap: .55rem; padding: .64rem 0; font-size: .85rem; }
+.narrow { max-width: 680px; }
+

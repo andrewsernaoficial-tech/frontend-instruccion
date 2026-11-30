@@ -1,3 +1,4 @@
+/* Andrew : Sección de bienvenida del panel de inicio */
 .welcome {
   position: relative;
   isolation: isolate;
@@ -10,6 +11,7 @@
   color: white;
   background: #211e16;
 }
+/* Chimbo : Imagen de fondo del panel de inicio */
 .welcome-photo {
   position: absolute;
   inset: 0 0 0 auto;
@@ -19,6 +21,7 @@
   object-position: 61% 46%;
   z-index: -2;
 }
+/* Andrew : Capa visual sobre la imagen de bienvenida */
 .welcome::after {
   content: "";
   position: absolute;
@@ -26,24 +29,42 @@
   background: linear-gradient(90deg, #211e16 25%, #211e16 39%, #211e16eb 47%, #211e1638 82%);
   z-index: -1;
 }
+/* Chimbo : Sección de bienvenida del panel de inicio */
 .welcome-copy { max-width: 28rem; }
+/* Andrew : Sección de bienvenida del panel de inicio */
 .welcome :focus-visible { outline-color: var(--yellow); }
+/* Chimbo : Sección de bienvenida del panel de inicio */
 .welcome h1 { font-size: clamp(2.2rem, 4.3vw, 4.5rem); color: white; overflow-wrap: anywhere; }
+/* Andrew : Sección de bienvenida del panel de inicio */
 .welcome p { margin: .8rem 0 1.3rem; color: #f0eadb; }
+/* Chimbo : Sección de bienvenida del panel de inicio */
 .welcome .welcome-date { margin: 0 0 .65rem; color: var(--yellow); font-size: .87rem; font-weight: 700; }
+/* Andrew : Sección de bienvenida del panel de inicio */
 .welcome-date::first-letter { text-transform: uppercase; }
 
+/* Chimbo : Estilo de overview header */
 .overview-header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin: 1.6rem 0 .85rem; }
+/* Andrew : Estilo de stats */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-bottom: 1.15rem; }
+/* Chimbo : Estilo de stat */
 .stat { display: flex; gap: .85rem; align-items: center; padding: 1.05rem; }
+/* Andrew : Estilo de stat div > span */
 .stat div > span { font-size: .83rem; color: var(--muted); font-weight: 640; }
+/* Chimbo : Estilo de stat strong */
 .stat strong { display: block; margin-top: .23rem; font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1; font-variant-numeric: tabular-nums; }
+/* Andrew : Estilo de stat icon */
 .stat-icon { background: #efede4; color: var(--ink); }
+/* Chimbo : Estilo de stat icon.green */
 .stat-icon.green { background: #e6f4ed; color: #2a6a51; }
+/* Andrew : Estilo de stat icon.gold */
 .stat-icon.gold { background: var(--yellow-soft); color: var(--accent); }
+/* Chimbo : Estilo de overview grid */
 .overview-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.05rem; align-items: start; }
+/* Andrew : Listado de clases y horarios */
 .schedule-empty { display: flex; align-items: center; gap: 1rem; padding: 1.65rem 1.1rem; }
+/* Chimbo : Listado de clases y horarios */
 .schedule-empty p { color: var(--muted); font-size: .88rem; margin-top: .25rem; }
+/* Andrew : Estilo de shortcuts a */
 .shortcuts a {
   min-height: 57px;
   padding: .65rem 1rem;
@@ -54,14 +75,21 @@
   font-size: .9rem;
   font-weight: 700;
 }
+/* Chimbo : Estilo de shortcuts a:hover */
 .shortcuts a:hover { background: var(--canvas); }
+/* Andrew : Estilo de shortcuts a:last child */
 .shortcuts a:last-child { border-radius: 0 0 1rem 1rem; }
+/* Chimbo : Estilo de shortcuts a + a */
 .shortcuts a + a { border-top: 1px solid var(--line); }
+/* Andrew : Estilo de shortcuts a > span:last child */
 .shortcuts a > span:last-child { color: var(--accent); }
+/* Chimbo : Estilo de shortcuts small */
 .shortcuts small { display: block; margin-top: .15rem; color: var(--muted); font-weight: 500; }
+/* Andrew : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 900px) {
   .overview-grid { grid-template-columns: 1fr; }
 }
+/* Chimbo : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 620px) {
   .stats { grid-template-columns: 1fr; gap: .5rem; }
   .stat { padding: .67rem .8rem; }

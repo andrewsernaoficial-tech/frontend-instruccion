@@ -1,60 +1,69 @@
 <div class="page-head"><div><h1>Nueva reserva</h1><p>Elige una clase, consulta la disponibilidad y selecciona tu horario.</p></div>
+  <!-- Andrew : Enlace para abrir la agenda de clases -->
   <a routerLink="/agenda" class="button secondary">Volver a la agenda</a>
 </div>
 @if (error()) { <div class="feedback error" role="alert">{{ error() }}</div> }
 <div class="split">
+  <!-- Chimbo : Sección del módulo -->
   <article class="card details">
     <h2>Datos de la reserva</h2>
     @if (!clases().length || !instructores().length) {
       <p class="notice">{{ pendiente() ? 'Cargando clases e instructores…' : 'Todavía faltan clases o instructores activos. Pide a administración que los configure.' }}</p>
     }
+    <!-- Andrew : Formulario para consultar horarios y reservar una clase -->
     <form #f="ngForm" (ngSubmit)="buscarTurnos()" class="form-stack">
       @if (esPersonal()) {
-        <label>Correo o teléfono del alumno<input name="contacto" [(ngModel)]="contacto" (ngModelChange)="alumno.set(null)" required></label>
+        <label>Correo o teléfono del alumno<!-- Chimbo : Campo para ingresar correo o teléfono del alumno --><input name="contacto" [(ngModel)]="contacto" (ngModelChange)="alumno.set(null)" required></label>
+        <!-- Andrew : Botón para buscar al alumno registrado -->
         <button type="button" class="button secondary" [disabled]="!contacto.trim() || pendiente()" (click)="buscarAlumno()">Buscar alumno</button>
         @if (alumno(); as a) { <p class="notice">Alumno seleccionado: <strong>{{ a.nombre }}</strong></p> }
-        <label>Canal<select name="canal" [(ngModel)]="canal">
+        <label>Canal<!-- Chimbo : Selector de canal de reserva --><select name="canal" [(ngModel)]="canal">
           <option value="PRESENCIAL">Presencial</option><option>WHATSAPP</option><option value="LLAMADA">Llamada</option>
           <option value="FACEBOOK">Facebook</option><option value="WEB">Web</option>
         </select></label>
       }
-      <label>Tipo de clase<select name="clase" [(ngModel)]="claseId" (ngModelChange)="limpiarTurnos()" required>
+      <label>Tipo de clase<!-- Andrew : Selector de tipo de clase --><select name="clase" [(ngModel)]="claseId" (ngModelChange)="limpiarTurnos()" required>
         <option [ngValue]="null" disabled>Selecciona una clase</option>
         @for (clase of clases(); track clase.id) { <option [ngValue]="clase.id">{{ clase.nombre }} · {{ clase.minutos }} min</option> }
       </select></label>
-      <label>Instructor<select name="instructor" [(ngModel)]="instructorId" (ngModelChange)="limpiarTurnos()" required>
+      <label>Instructor<!-- Chimbo : Selector de instructor --><select name="instructor" [(ngModel)]="instructorId" (ngModelChange)="limpiarTurnos()" required>
         <option [ngValue]="null" disabled>Selecciona un instructor</option>
         @for (profesor of instructores(); track profesor.id) { <option [ngValue]="profesor.id">{{ profesor.nombre }}</option> }
       </select></label>
       <div class="form-grid">
-        <label>Fecha<input type="date" name="fecha" [(ngModel)]="fecha" [min]="hoy()" required (ngModelChange)="limpiarTurnos()"></label>
-        <label>Transmisión<select name="transmision" [(ngModel)]="transmision" (ngModelChange)="limpiarTurnos()">
+        <label>Fecha<!-- Andrew : Campo para ingresar fecha de la práctica --><input type="date" name="fecha" [(ngModel)]="fecha" [min]="hoy()" required (ngModelChange)="limpiarTurnos()"></label>
+        <label>Transmisión<!-- Chimbo : Selector de tipo de transmisión --><select name="transmision" [(ngModel)]="transmision" (ngModelChange)="limpiarTurnos()">
           <option value="MECANICA">Mecánica</option><option value="AUTOMATICA">Automática</option>
         </select></label>
       </div>
-      <label class="check"><input type="checkbox" name="vehiculo" [(ngModel)]="vehiculoPropio" (ngModelChange)="limpiarTurnos()"> Usaré un vehículo propio</label>
+      <label class="check"><!-- Andrew : Casilla para uso de vehículo propio --><input type="checkbox" name="vehiculo" [(ngModel)]="vehiculoPropio" (ngModelChange)="limpiarTurnos()"> Usaré un vehículo propio</label>
       @if (vehiculoPropio) {
         <div class="form-grid">
-          <label>Placa<input name="placa" [(ngModel)]="placa" required pattern="[A-Za-z0-9\-]{5,12}"></label>
-          <label>Marca<input name="marca" [(ngModel)]="marca" required maxlength="70"></label>
-          <label>Modelo<input name="modelo" [(ngModel)]="modelo" required maxlength="70"></label>
+          <label>Placa<!-- Chimbo : Campo para ingresar placa del vehículo --><input name="placa" [(ngModel)]="placa" required pattern="[A-Za-z0-9\-]{5,12}"></label>
+          <label>Marca<!-- Andrew : Campo para ingresar marca del vehículo --><input name="marca" [(ngModel)]="marca" required maxlength="70"></label>
+          <label>Modelo<!-- Chimbo : Campo para ingresar modelo del vehículo --><input name="modelo" [(ngModel)]="modelo" required maxlength="70"></label>
         </div>
       }
+      <!-- Andrew : Botón para consultar horarios -->
       <button type="submit" class="button secondary" [disabled]="f.invalid || pendiente() || (esPersonal() && !alumno())">Consultar horarios</button>
+      <!-- Chimbo : Sección de horarios disponibles -->
       <section aria-label="Horarios disponibles">
         @if (consultado()) {
           <h3>Horarios disponibles</h3>
           <div class="slots">
             @for (turno of turnos(); track turno.inicio) {
+              <!-- Andrew : Botón para seleccionar un horario disponible -->
               <button type="button" class="slot" [class.chosen]="elegido() === turno.inicio"
                 [attr.aria-pressed]="elegido() === turno.inicio" (click)="elegido.set(turno.inicio)">{{ hora(turno.inicio) }}</button>
             } @empty { <p class="muted">No hay una franja libre para los {{ claseElegida()?.minutos }} minutos de esta clase. Revisa el horario del instructor y la disponibilidad del vehículo.</p> }
           </div>
         }
       </section>
+      <!-- Chimbo : Botón para confirmar la reserva -->
       <button type="button" class="button primary" [disabled]="!elegido() || f.invalid || pendiente() || (esPersonal() && !alumno())" (click)="reservar()">Confirmar reserva</button>
     </form>
   </article>
+  <!-- Andrew : Resumen de la reserva -->
   <aside class="card details booking-summary">
     <span class="stat-icon yellow" aria-hidden="true">▤</span>
     <h2>Tu clase</h2>

@@ -1,13 +1,24 @@
+/* Andrew : Contenedor del componente */
 :host { display: block; }
+/* Chimbo : Estilo de calendar */
 .calendar { padding: 1.15rem; margin-bottom: 1rem; }
+/* Andrew : Estilo de calendar toolbar */
 .calendar-toolbar { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: .85rem; padding-bottom: 1rem; }
+/* Chimbo : Estilo de calendar toolbar h2::first letter, .selected day::first letter */
 .calendar-toolbar h2::first-letter, .selected-day::first-letter { text-transform: uppercase; }
+/* Andrew : Estilo de calendar toolbar .muted */
 .calendar-toolbar .muted { display: block; margin-top: .25rem; font-size: .82rem; }
+/* Chimbo : Estilo de calendar controls */
 .calendar-controls { align-items: end; }
+/* Andrew : Estilo de calendar controls select, .calendar controls input */
 .calendar-controls select, .calendar-controls input { min-width: 7.5rem; }
+/* Chimbo : Estilo de calendar arrows */
 .calendar-arrows { gap: .3rem; }
+/* Andrew : Estilo de calendar arrows .button */
 .calendar-arrows .button { min-width: 2.5rem; padding-inline: .6rem; }
+/* Chimbo : Estilo de week */
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .45rem; }
+/* Andrew : Botones del calendario */
 .day {
   display: grid;
   align-content: center;
@@ -21,20 +32,35 @@
   color: var(--muted);
   text-align: center;
 }
+/* Chimbo : Botones del calendario */
 .day > span { font-size: .78rem; font-weight: 650; text-transform: capitalize; }
+/* Andrew : Botones del calendario */
 .day strong { color: var(--ink); font-size: 1.3rem; font-variant-numeric: tabular-nums; line-height: 1.05; }
+/* Chimbo : Botones del calendario */
 .day small { font-size: .68rem; }
+/* Andrew : Botones del calendario */
 .day:hover:not(:disabled) { border-color: var(--yellow-border); }
+/* Chimbo : Botones del calendario */
 .day.selected { background: var(--yellow-soft); border-color: var(--yellow-border); color: var(--accent); }
+/* Andrew : Botones del calendario */
 .day.today strong { text-decoration: underline; text-decoration-color: var(--yellow-border); text-underline-offset: .18rem; }
+/* Chimbo : Estilo de has availability */
 .has-availability { color: #226346; font-weight: 700; }
+/* Andrew : Estilo de availability */
 .availability { display: grid; gap: .85rem; align-items: start; }
+/* Chimbo : Estilo de availability.can edit */
 .availability.can-edit { grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr); }
+/* Andrew : Estilo de selected day */
 .selected-day { color: var(--muted); font-size: .82rem; text-align: right; }
+/* Chimbo : Estilo de window > div */
 .window > div { display: flex; align-items: center; gap: .65rem; }
+/* Andrew : Estilo de window icon */
 .window-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: .5rem; color: var(--accent); background: var(--yellow-soft); font-size: 1.1rem; }
+/* Chimbo : Estilo de add window h2 */
 .add-window h2 { margin-bottom: .38rem; }
+/* Andrew : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 1000px) { .availability.can-edit { grid-template-columns: 1fr; } }
+/* Chimbo : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 580px) {
   .calendar { padding: .75rem; }
   .week { gap: .22rem; }

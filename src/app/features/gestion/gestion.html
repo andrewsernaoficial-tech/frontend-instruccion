@@ -1,6 +1,7 @@
 <div class="page-head"><div><h1>{{ instructor() ? 'Mis horarios' : 'Gestión de la escuela' }}</h1></div></div>
+<!-- Andrew : Sección de secciones de gestión -->
 <nav class="tabs" aria-label="Secciones de gestión">
-  @for (s of secciones(); track s) { <button type="button" [class.active]="seccion() === s" [attr.aria-pressed]="seccion() === s"
+  @for (s of secciones(); track s) { <!-- Chimbo : Botón para cambiar de sección administrativa --><button type="button" [class.active]="seccion() === s" [attr.aria-pressed]="seccion() === s"
     (click)="mostrar(s)">{{ s }}</button> }
 </nav>
 @if (visitadas().includes('Clases')) {

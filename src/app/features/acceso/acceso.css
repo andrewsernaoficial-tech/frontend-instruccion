@@ -1,3 +1,4 @@
+/* Andrew : Estilo de access */
 .access {
   min-height: 100dvh;
   display: grid;
@@ -6,15 +7,19 @@
   padding: clamp(.85rem, 2vw, 1.75rem);
   background: var(--paper);
 }
+/* Chimbo : Área principal del formulario de acceso */
 .access-main {
   display: grid;
   place-items: center;
   min-width: 0;
   padding: clamp(1.4rem, 3.5vw, 4rem) clamp(1.2rem, 4vw, 4.75rem);
 }
+/* Andrew : Alineación del formulario y logo */
 .access-inner { width: min(100%, 435px); }
+/* Chimbo : Alineación del formulario y logo */
 .access-inner .brand { width: 145px; margin: 0 0 clamp(1.8rem, 5vh, 3.4rem); }
 
+/* Andrew : Fondo lateral de la pantalla de acceso */
 .access-aside {
   position: relative;
   isolation: isolate;
@@ -27,7 +32,9 @@
   background: #2f2a1d;
   padding: clamp(1.7rem, 4.25vw, 4.4rem);
 }
+/* Chimbo : Imagen de fondo de la pantalla de acceso */
 .access-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 50%; z-index: -2; }
+/* Andrew : Capa oscura sobre la fotografía de fondo */
 .access-aside::before {
   position: absolute;
   inset: 0;
@@ -35,11 +42,16 @@
   content: "";
   background: linear-gradient(0deg, #12120df5, #12120db8 23%, transparent 65%);
 }
+/* Chimbo : Texto de bienvenida sobre la imagen de fondo */
 .access-caption { max-width: 31rem; }
+/* Andrew : Texto de bienvenida sobre la imagen de fondo */
 .access-caption h2 { color: white; font-size: clamp(2.65rem, 4.55vw, 5rem); line-height: .99; letter-spacing: -.065em; max-width: 16ch; text-wrap: balance; }
+/* Chimbo : Texto de bienvenida sobre la imagen de fondo */
 .access-caption h2::before { content: ""; display: block; background: var(--yellow); width: 3.35rem; height: .28rem; margin-bottom: 1rem; border-radius: 99px; }
+/* Andrew : Texto de bienvenida sobre la imagen de fondo */
 .access-caption p { color: #f4f0e7; margin-top: 1rem; max-width: 36ch; }
 
+/* Chimbo : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 850px) {
   .access { grid-template-columns: 1fr; gap: 1rem; }
   .access-main { padding: 1.1rem 1rem 2.1rem; }

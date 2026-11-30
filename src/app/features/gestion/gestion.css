@@ -1,3 +1,6 @@
+/* Andrew : Pestañas de navegación entre módulos */
 .tabs { display: flex; flex-wrap: wrap; gap: .45rem; padding-bottom: .72rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
+/* Chimbo : Pestañas de navegación entre módulos */
 .tabs button { border: 1px solid transparent; border-radius: .6rem; background: transparent; color: var(--muted); padding: .52rem .8rem; font-weight: 660; }
+/* Andrew : Pestañas de navegación entre módulos */
 .tabs button.active { color: var(--ink); background: var(--yellow-soft); border-color: var(--yellow-border); }

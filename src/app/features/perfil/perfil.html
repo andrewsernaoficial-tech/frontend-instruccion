@@ -2,18 +2,21 @@
 @if (error()) { <div class="feedback error" role="alert">{{ error() }}</div> }
 @if (mensaje()) { <div class="feedback good" role="status">{{ mensaje() }}</div> }
 @if (cargado()) {
+  <!-- Andrew : Sección de narrow -->
   <article class="card details narrow">
     <div class="profile-header"><span class="avatar" aria-hidden="true">{{ usuario().nombre.slice(0,1).toUpperCase() }}</span>
       <div><h2>{{ usuario().nombre }}</h2><p class="muted">{{ roles[usuario().rol] }}</p></div></div>
+    <!-- Chimbo : Formulario para actualizar los datos del perfil -->
     <form #f="ngForm" class="form-stack" (ngSubmit)="guardar()">
-      <label>Nombre completo<input name="nombre" [(ngModel)]="form.nombre" maxlength="120" required></label>
+      <label>Nombre completo<!-- Andrew : Campo para ingresar nombre completo o nombre de la clase --><input name="nombre" [(ngModel)]="form.nombre" maxlength="120" required></label>
       <div class="form-grid">
-        <label>Correo electrónico<input name="email" type="email" email [(ngModel)]="form.email" maxlength="254"></label>
-        <label>Teléfono<input name="telefono" type="tel" [(ngModel)]="form.telefono" pattern="\+?[0-9]{9,15}"></label>
-        <label>DNI<input name="dni" [(ngModel)]="form.dni" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required></label>
-        <label>Fecha de nacimiento<input name="nacimiento" type="date" [(ngModel)]="form.nacimiento" [max]="hoy()" required></label>
+        <label>Correo electrónico<!-- Chimbo : Campo para ingresar correo electrónico --><input name="email" type="email" email [(ngModel)]="form.email" maxlength="254"></label>
+        <label>Teléfono<!-- Andrew : Campo para ingresar teléfono --><input name="telefono" type="tel" [(ngModel)]="form.telefono" pattern="\+?[0-9]{9,15}"></label>
+        <label>DNI<!-- Chimbo : Campo para ingresar DNI --><input name="dni" [(ngModel)]="form.dni" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required></label>
+        <label>Fecha de nacimiento<!-- Andrew : Campo para ingresar fecha de nacimiento --><input name="nacimiento" type="date" [(ngModel)]="form.nacimiento" [max]="hoy()" required></label>
       </div>
-      <label>Dirección<input name="direccion" [(ngModel)]="form.direccion" maxlength="240" required></label>
+      <label>Dirección<!-- Chimbo : Campo para ingresar dirección --><input name="direccion" [(ngModel)]="form.direccion" maxlength="240" required></label>
+      <!-- Andrew : Botón para guardar perfil -->
       <button class="button primary" [disabled]="f.invalid || pendiente() || (!form.email.trim() && !form.telefono.trim())">Guardar perfil</button>
     </form>
   </article>

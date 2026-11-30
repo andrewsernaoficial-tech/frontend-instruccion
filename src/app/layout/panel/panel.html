@@ -1,30 +1,41 @@
 @if (session.actual(); as activa) {
   <div class="layout" (keydown.escape)="menu.set(false)">
+    <!-- Andrew : Menú lateral de navegación -->
     <aside class="sidebar" id="menu-principal" [class.expanded]="menu()">
+      <!-- Chimbo : Enlace para ir al panel de inicio -->
       <a class="brand" routerLink="/inicio" (click)="menu.set(false)">
+        <!-- Andrew : Logo de Instrucción Fácil -->
         <img src="assets/logo-instruccionfacil.png" width="449" height="445" alt="InstrucciónFácil. Clases de manejo personalizadas.">
       </a>
+      <!-- Chimbo : Sección de navegación principal -->
       <nav aria-label="Navegación principal">
         @for (item of links; track item.name) {
           @if (!item.roles || item.roles.includes(activa.usuario.rol)) {
+            <!-- Andrew : Enlace para abrir la sección correspondiente al menú del usuario -->
             <a [routerLink]="item.path" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="menu.set(false)">
               <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>{{ item.name }}
             </a>
           }
         }
       </nav>
+      <!-- Chimbo : Botón para cerrar sesión -->
       <button type="button" class="logout" (click)="salir()"><span class="nav-icon" aria-hidden="true">⇥</span>Cerrar sesión</button>
     </aside>
     <div class="shell-main">
+      <!-- Andrew : Barra superior del panel -->
       <header class="topbar">
+        <!-- Chimbo : Botón para abrir o cerrar el menú móvil -->
         <button class="button secondary mobile-menu" type="button" (click)="menu.set(!menu())" aria-controls="menu-principal" [attr.aria-expanded]="menu()">{{ menu() ? 'Cerrar menú' : 'Menú' }}</button>
+        <!-- Andrew : Enlace para ir al panel de inicio -->
         <a class="portal-title" routerLink="/inicio"><span aria-hidden="true"></span>InstrucciónFácil</a>
+        <!-- Chimbo : Enlace para abrir el perfil del usuario -->
         <a class="identity" routerLink="/perfil" [attr.aria-label]="'Mi perfil: ' + activa.usuario.nombre">
           <span class="avatar" aria-hidden="true">{{ activa.usuario.nombre.slice(0, 1).toUpperCase() }}</span>
           <span>{{ activa.usuario.nombre }}<small>{{ roles[activa.usuario.rol] }}</small></span>
         </a>
       </header>
-      <main id="contenido" class="content"><router-outlet /></main>
+      <!-- Andrew : Área principal de content -->
+      <main id="contenido" class="content"><!-- Chimbo : Contenedor donde Angular muestra la vista de la ruta activa --><router-outlet /></main>
     </div>
   </div>
 }

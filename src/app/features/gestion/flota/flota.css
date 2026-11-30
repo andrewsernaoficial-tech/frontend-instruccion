@@ -1,30 +1,55 @@
+/* Andrew : Contenedor del componente */
 :host { display: block; }
+/* Chimbo : Estilo de inventory bar */
 .inventory-bar { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: .85rem 1rem; padding: .9rem 1rem; margin-bottom: 1rem; }
+/* Andrew : Estilo de inventory totals */
 .inventory-totals { display: flex; align-items: center; align-self: center; flex-wrap: wrap; gap: .42rem .55rem; }
+/* Chimbo : Estilo de inventory totals > span */
 .inventory-totals > span { display: inline-flex; align-items: center; gap: .35rem; border-radius: .55rem; padding: .45rem .6rem; background: var(--canvas); color: var(--muted); font-size: .83rem; }
+/* Andrew : Estilo de inventory totals > span strong */
 .inventory-totals > span strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Chimbo : Estilo de inventory totals i */
 .inventory-totals i { width: .48rem; height: .48rem; border-radius: 50%; background: #2d7755; }
+/* Andrew : Estilo de inventory filters */
 .inventory-filters { display: flex; gap: .55rem; flex-wrap: wrap; }
+/* Chimbo : Estilo de inventory filters label:first child */
 .inventory-filters label:first-child { flex: 1; }
+/* Andrew : Estilo de fleet layout */
 .fleet-layout { display: grid; gap: 1rem; align-items: start; }
+/* Chimbo : Estilo de fleet layout.has detail */
 .fleet-layout.has-detail { grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr); }
+/* Andrew : Tarjetas de vehículos */
 .vehicles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)); gap: .75rem; }
+/* Chimbo : Tarjetas de vehículos */
 .vehicle { display: flex; flex-direction: column; }
+/* Andrew : Tarjetas de vehículos */
 .vehicle:hover { border-color: #b9ad85; }
+/* Chimbo : Tarjetas de vehículos */
 .vehicle-detail { padding: 1rem; flex: 1; }
+/* Andrew : Tarjetas de vehículos */
 .vehicle-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; margin-bottom: .85rem; }
+/* Chimbo : Estilo de plate */
 .plate { padding: .35rem .52rem; border-radius: .38rem; background: var(--nav); color: white; font-size: .84rem; font-weight: 750; letter-spacing: .055em; overflow-wrap: anywhere; }
+/* Andrew : Tarjetas de vehículos */
 .vehicle h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+/* Chimbo : Tarjetas de vehículos */
 .vehicle p { margin-top: .26rem; font-size: .86rem; color: var(--muted); }
+/* Andrew : Tarjetas de vehículos */
 .vehicle-actions { padding: .62rem .85rem; border-top: 1px solid var(--line); }
+/* Chimbo : Tarjetas de vehículos */
 .vehicle-actions .button { min-height: 35px; padding-block: .42rem; }
+/* Andrew : Tarjetas de vehículos */
 .vehicle-actions .text-button { padding-inline: .25rem; }
+/* Chimbo : Tarjetas de vehículos */
 .vehicle-empty { grid-column: 1 / -1; }
+/* Andrew : Estilo de fleet detail .retire */
 .fleet-detail .retire { margin-top: .95rem; }
+/* Chimbo : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 960px) {
   .fleet-layout.has-detail { grid-template-columns: 1fr; }
   .fleet-detail { grid-row: 1; }
 }
+/* Andrew : Adaptación del diseño a pantallas pequeñas */
 @media (max-width: 520px) {
   .inventory-filters { width: 100%; }
   .inventory-filters select { min-width: 6.4rem; }

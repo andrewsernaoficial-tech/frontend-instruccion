@@ -1,0 +1,22 @@
+/* Andrew : Paleta de colores, tipografía y fondo general */
+:root {
+  color-scheme: light;
+  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  --ink: #171717;
+  --muted: #5e5b53;
+  --line: #e2dfd6;
+  --field-border: #918b7e;
+  --canvas: #f6f5f1;
+  --paper: #fff;
+  --nav: #191916;
+  --nav-hover: #302e27;
+  --on-dark: #e2dfd6;
+  --yellow: #f7d629;
+  --yellow-hover: #ecc400;
+  --yellow-soft: #fff4bf;
+  --yellow-border: #a88a00;
+  --accent: #695400;
+  color: var(--ink);
+  background: var(--canvas);
+}

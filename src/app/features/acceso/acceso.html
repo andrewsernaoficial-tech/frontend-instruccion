@@ -1,13 +1,20 @@
+<!-- Andrew : Área principal de access -->
 <main class="access">
+  <!-- Chimbo : Área principal de acceso -->
   <section class="access-main">
     <div class="access-inner">
+      <!-- Andrew : Enlace para abrir el inicio de sesión -->
       <a class="brand" routerLink="/acceso" aria-label="InstrucciónFácil">
+        <!-- Chimbo : Logo de Instrucción Fácil -->
         <img src="assets/logo-instruccionfacil.png" width="449" height="445" alt="InstrucciónFácil. Clases de manejo personalizadas.">
       </a>
+      <!-- Andrew : Contenedor donde Angular muestra la vista de la ruta activa -->
       <router-outlet />
     </div>
   </section>
+  <!-- Chimbo : Fondo lateral y mensaje de bienvenida -->
   <section class="access-aside" aria-labelledby="access-caption">
+    <!-- Andrew : Imagen de fondo de la pantalla -->
     <img class="access-photo" src="assets/clase-de-manejo.webp" alt="" fetchpriority="high" width="1320" height="880">
     <div class="access-caption">
       <h2 id="access-caption">Tu próxima clase empieza aquí.</h2>
